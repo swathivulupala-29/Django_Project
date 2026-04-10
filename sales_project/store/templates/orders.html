@@ -1,0 +1,13 @@
+<h1>Your Orders</h1>
+
+{% for order in orders %}
+    <div>
+        <h3>Order {{ forloop.counter }}</h3>
+
+        {% for item in order %}
+            <p>{{ item.name }} - ${{ item.price }}</p>
+        {% endfor %}
+    </div>
+{% empty %}
+    <p>No orders yet</p>
+{% endfor %}

@@ -1,0 +1,19 @@
+<h2>Login</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Login</button>
+</form>
+<div>
+    <a href="/">Store</a> |
+    <a href="/cart/">Cart</a> |
+    <a href="/orders/">Orders</a> |
+    
+    {% if user.is_authenticated %}
+        Hello {{ user.username }} |
+        <a href="/logout/">Logout</a>
+    {% else %}
+        <a href="/login/">Login</a>
+    {% endif %}
+</div>

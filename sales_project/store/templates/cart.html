@@ -1,0 +1,9 @@
+{% if cart %}
+    {% for item in cart %}
+        <p>{{ item.name }} - ${{ item.price }}</p>
+    {% endfor %}
+    <!-- <a href="{% url 'place_order' %}" class="btn">Place Order</a> -->
+    <a href="{% url 'checkout' %}" class="btn">Checkout</a>
+{% else %}
+    <p>Cart is empty</p>
+{% endif %}
